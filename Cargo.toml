@@ -1,0 +1,18 @@
+[package]
+name = "ara811"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 811 Modelagem 3D — primitivas e malhas a partir de texto, local, sem crates externas"
+license = "MIT"
+
+[lib]
+name = "ara811"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara811"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
