@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versões
+        run: |
+          rustc --version
+          cargo --version
+      - name: Testes
+        run: cargo test
+      - name: Compilar release e conferir o gráfico byte a byte
+        run: |
+          cargo build --release
+          chmod +x bin/ara811
+          ./bin/ara811 demo
+          ./bin/ara811 cena exemplo/cena.txt
+          ./bin/ara811 gerar esfera raio 2 > /tmp/esfera.obj
+          ./bin/ara811 importar /tmp/esfera.obj
+          ./bin/ara811 grafico /tmp/grafico-811.svg
+          diff assets/grafico.svg /tmp/grafico-811.svg
