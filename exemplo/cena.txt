@@ -1,0 +1,7 @@
+# Cena demo do ARA 811 — uma primitiva por linha
+caixa em 0,-1.1,0 largura 6.4 altura 0.8 profundidade 4.4
+esfera em -1.7,0.5,0 raio 1.2
+cilindro em 1.9,0.3,0 raio 0.7 altura 2
+cone em 0.1,0.2,-0.9 raio 0.85 altura 1.8
+toro em -0.1,0.6,1.3 raio 0.85 tubo 0.3 gira x 65
+piramide em 2.7,-0.1,1.2 base 1.3 altura 1.5 gira y 25
